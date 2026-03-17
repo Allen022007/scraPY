@@ -1,0 +1,16 @@
+# Core HTTP — for email scraper
+requests==2.31.0
+urllib3==2.2.1
+
+# Browser automation — scrapes Google Maps directly (FREE, no API key)
+playwright==1.58.0
+greenlet>=3.1.0
+
+# Rich terminal UI (progress bars, tables, colours)
+rich==13.7.1
+
+# Excel export (optional)
+openpyxl==3.1.2
+
+# HTML parsing for email scraper
+beautifulsoup4==4.12.3

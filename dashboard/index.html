@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tamil Nadu Business Leads — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ── Header ─────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">📍</span>
+        <div>
+          <h1 class="brand-title">Business Leads Dashboard</h1>
+          <p class="brand-sub">Tamil Nadu · Google Maps Scraper</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline" id="btn-load-file">📂 Load JSON</button>
+        <button class="btn btn-primary" id="btn-export-csv">⬇ Export CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Stats Bar ──────────────────────────────────────── -->
+  <section class="stats-bar" id="stats-bar" hidden>
+    <div class="stat-card">
+      <span class="stat-value" id="stat-total">0</span>
+      <span class="stat-label">Total Businesses</span>
+    </div>
+    <div class="stat-card stat-red">
+      <span class="stat-value" id="stat-no-website">0</span>
+      <span class="stat-label">No Website 🎯</span>
+    </div>
+    <div class="stat-card stat-green">
+      <span class="stat-value" id="stat-has-website">0</span>
+      <span class="stat-label">Has Website</span>
+    </div>
+    <div class="stat-card stat-yellow">
+      <span class="stat-value" id="stat-cities">0</span>
+      <span class="stat-label">Cities</span>
+    </div>
+    <div class="stat-card stat-purple">
+      <span class="stat-value" id="stat-categories">0</span>
+      <span class="stat-label">Categories</span>
+    </div>
+  </section>
+
+  <!-- ── Toolbar ────────────────────────────────────────── -->
+  <section class="toolbar" id="toolbar" hidden>
+    <div class="filter-group">
+      <input
+        class="input-search"
+        id="search-input"
+        type="text"
+        placeholder="🔍  Search businesses …"
+      />
+    </div>
+
+    <div class="filter-group">
+      <select class="select-filter" id="filter-status">
+        <option value="">All Statuses</option>
+        <option value="No Website">No Website Only 🎯</option>
+        <option value="Has Website">Has Website</option>
+      </select>
+
+      <select class="select-filter" id="filter-city">
+        <option value="">All Cities</option>
+      </select>
+
+      <select class="select-filter" id="filter-category">
+        <option value="">All Categories</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <span class="records-count" id="records-count">0 records</span>
+    </div>
+  </section>
+
+  <!-- ── Drop Zone ──────────────────────────────────────── -->
+  <div class="drop-zone" id="drop-zone">
+    <div class="drop-content">
+      <div class="drop-icon">📂</div>
+      <h2>Drop your JSON file here</h2>
+      <p>or click <strong>Load JSON</strong> above</p>
+      <p class="drop-hint">File created by the scraper: <code>results/tamilnadu_business_leads.json</code></p>
+      <label class="btn btn-primary mt-4" for="file-input">Browse File</label>
+      <input type="file" id="file-input" accept=".json" hidden />
+    </div>
+  </div>
+
+  <!-- ── Table ──────────────────────────────────────────── -->
+  <main class="table-wrap" id="table-wrap" hidden>
+    <table class="data-table" id="data-table">
+      <thead>
+        <tr>
+          <th data-col="Business_Name" class="sortable">Business Name <span class="sort-icon">↕</span></th>
+          <th data-col="Category" class="sortable">Category <span class="sort-icon">↕</span></th>
+          <th data-col="City" class="sortable">City <span class="sort-icon">↕</span></th>
+          <th data-col="Phone_Number">Phone</th>
+          <th data-col="Rating" class="sortable">Rating <span class="sort-icon">↕</span></th>
+          <th data-col="Number_of_Reviews" class="sortable">Reviews <span class="sort-icon">↕</span></th>
+          <th data-col="Website_Status" class="sortable">Status <span class="sort-icon">↕</span></th>
+          <th data-col="Website">Website</th>
+          <th>Map</th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination"></div>
+  </main>
+
+  <!-- ── Hidden file trigger ────────────────────────────── -->
+  <input type="file" id="file-trigger" accept=".json" hidden />
+
+  <script src="app.js"></script>
+</body>
+</html>
